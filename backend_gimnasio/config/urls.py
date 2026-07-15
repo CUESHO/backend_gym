@@ -16,8 +16,22 @@ Including another URLconf
 """
 
 from django.contrib import admin
-from django.urls import path
+from django.urls import path, include
+from rest_framework.routers import DefaultRouter
+from gym_app.views import (
+    MembresiaViewSet, EntrenadorViewSet, 
+    SocioViewSet, AreaViewSet, MaquinaViewSet
+)
+
+# El router se encarga de generar rutas como /api/socios/, /api/socios/1/, etc.
+router = DefaultRouter()
+router.register(r'membresias', MembresiaViewSet)
+router.register(r'entrenadores', EntrenadorViewSet)
+router.register(r'socios', SocioViewSet)
+router.register(r'areas', AreaViewSet)
+router.register(r'maquinas', MaquinaViewSet)
 
 urlpatterns = [
-    path("admin/", admin.site.urls),
+    path('admin/', admin.site.urls),
+    path('api/', include(router.urls)), # Todos tus endpoints colgarán de /api/
 ]
