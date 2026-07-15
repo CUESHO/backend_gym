@@ -31,26 +31,28 @@ ALLOWED_HOSTS = []
 # Application definition
 
 INSTALLED_APPS = [
+    "jazzmin",
     "django.contrib.admin",
     "django.contrib.auth",
     "django.contrib.contenttypes",
     "django.contrib.sessions",
     "django.contrib.messages",
     "django.contrib.staticfiles",
-    # ... las que ya estaban ...
+    "corsheaders",
     "rest_framework",
     "gym_app",
 ]
 
 
 MIDDLEWARE = [
-    "django.middleware.security.SecurityMiddleware",
-    "django.contrib.sessions.middleware.SessionMiddleware",
-    "django.middleware.common.CommonMiddleware",
-    "django.middleware.csrf.CsrfViewMiddleware",
-    "django.contrib.auth.middleware.AuthenticationMiddleware",
-    "django.contrib.messages.middleware.MessageMiddleware",
-    "django.middleware.clickjacking.XFrameOptionsMiddleware",
+    'django.middleware.security.SecurityMiddleware',
+    'corsheaders.middleware.CorsMiddleware',  # <--- AÑADE ESTA LÍNEA EXACTAMENTE AQUÍ
+    'django.contrib.sessions.middleware.SessionMiddleware',
+    'django.middleware.common.CommonMiddleware',
+    'django.middleware.csrf.CsrfViewMiddleware',
+    'django.contrib.auth.middleware.AuthenticationMiddleware',
+    'django.contrib.messages.middleware.MessageMiddleware',
+    'django.middleware.clickjacking.XFrameOptionsMiddleware',
 ]
 
 ROOT_URLCONF = "config.urls"
@@ -126,3 +128,38 @@ STATIC_URL = "static/"
 
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
 AUTH_USER_MODEL = 'gym_app.Socio'
+
+
+# CONFIGURACIÓN DE JAZZMIN (PANEL ESTÉTICO)
+
+JAZZMIN_SETTINGS = {
+    # Títulos y encabezados
+    "site_title": "FitFlow Admin",
+    "site_header": "FitFlow System",
+    "site_brand": "FitFlow Gym",
+    "welcome_sign": "Bienvenido al Panel de Administración",
+    
+    # Menú lateral (Sidebar)
+    "show_sidebar": True,
+    "navigation_expanded": True, # Mantiene el menú izquierdo desplegado
+    
+    # Iconos para tus modelos (Sidebar izquierdo)
+    "icons": {
+        "auth.Group": "fas fa-users",
+        # Cambia 'gym_app' por el nombre exacto de la app donde tienes tus modelos
+        "gym_app.Socio": "fas fa-user-check",
+        "gym_app.Entrenador": "fas fa-dumbbell",
+        "gym_app.Membresia": "fas fa-id-card",
+        "gym_app.Area": "fas fa-map-marked-alt",
+        "gym_app.Maquina": "fas fa-cogs",
+    },
+    
+    "default_icon_parents": "fas fa-chevron-circle-right",
+    "default_icon_children": "fas fa-circle",
+}
+
+# (Opcional) Forzar un tema oscuro para que combine con tu Angular
+JAZZMIN_UI_TWEAKS = {
+    "theme": "darkly",
+}
+CORS_ALLOW_ALL_ORIGINS = True
